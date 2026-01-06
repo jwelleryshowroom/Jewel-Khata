@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- Helper Functions ---
+    
+    // Check if user is signed in
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // specific check for the user's role document
+    function getUserData() {
+      return get(/databases/$(database)/documents/authorized_users/$(request.auth.token.email)).data;
+    }
+
+    // Check if the user has 'admin' role
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+
+    // --- Collection Rules ---
+
+    // Products: Staff can Sell/Restock (Update), but ONLY Admins can Delete (Destroy Stock)
+    match /products/{productId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Staff needs to add new items 
+      allow update: if isAuthenticated(); // Staff needs to update stock
+      allow delete: if isAdmin(); // VULNERABILITY FIX: Prevent mass deletion script
+    }
+
+    // Logs: Staff records sales, but CANNOT erase history
+    match /logs/{logId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated(); // Record new sale/restock
+      allow update: if isAdmin(); // Logs should generally be immutable, only admin correction
+      allow delete: if isAdmin(); // VULNERABILITY FIX: Prevent covering tracks
+    }
+
+    // Transactions: (Legacy support)
+    match /transactions/{transactionId} {
+        allow read: if isAuthenticated();
+        allow write: if isAdmin(); // Lock down legacy write access
+    }
+
+    // Authorized Users: PROTECT THIS. Nobody should be able to promote themselves via API.
+    // Only manual edits in Firebase Console allowed for security.
+    match /authorized_users/{email} {
+      // Users can read their own role to adjust UI, or generally allow auth check
+      allow read: if isAuthenticated(); 
+      allow write: if false; // STRICT: Only editable via Firebase Console
+    }
+  }
+}

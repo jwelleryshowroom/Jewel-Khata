@@ -1,0 +1,849 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  /* Brand Colors - Jewel Khata Theme */
+  --color-primary: #B8860B;
+  /* Dark Goldenrod */
+  --color-primary-light: #FFD700;
+  /* Gold */
+  --color-primary-dark: #8B6508;
+  /* Dark Gold */
+
+  /* Semantic Colors */
+  --color-success: #2E7D32;
+  --color-danger: #C62828;
+  --color-warning: #F57F17;
+  --color-info: #B8860B;
+
+  /* Neutral Colors - Luxury Dark & Light */
+  --color-bg-body: #F5F5F7;
+  /* Soft Grey (Apple-like) */
+  --color-bg-surface: #FFFFFF;
+  --color-text-main: #1A1A1A;
+  /* Almost Black */
+  --color-text-muted: #666666;
+  /* Grey */
+  --color-border: #E0E0E0;
+
+  /* UI Tokens */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(184, 134, 11, 0.1), 0 4px 6px -2px rgba(184, 134, 11, 0.05);
+  /* Golden shadow */
+
+  /* Component Specific (Light Mode) */
+  --color-bg-card: #FFFFFF;
+  --color-bg-card-error: #FFF5F5;
+  --color-bg-input: #FFFFFF;
+
+  /* Layout */
+  --max-width: 600px;
+}
+
+:root[data-theme="dark"],
+body.dark-mode {
+  /* Dark Mode Overrides */
+  --color-bg-body: #0f172a;
+  /* Slate 900 */
+  --color-bg-surface: #1e293b;
+  /* Slate 800 */
+  --color-text-main: #f8fafc;
+  /* Slate 50 */
+  --color-text-muted: #94a3b8;
+  /* Slate 400 */
+  --color-border: #334155;
+  /* Slate 700 */
+  color-scheme: dark;
+  /* Fixes native date picker popup */
+
+  /* Component Specific */
+  --color-bg-card: rgba(30, 41, 59, 0.7);
+  /* Darker Glass */
+  --color-bg-card-error: rgba(220, 38, 38, 0.15);
+  --color-bg-input: rgba(15, 23, 42, 0.5);
+  /* Dark Input Background */
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Glassmorphism Classes for Dark Mode Cards */
+body.dark-mode .card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Dark Mode Specific Overrides for Components */
+body.dark-mode .react-calendar {
+  background: var(--color-bg-surface) !important;
+  color: var(--color-text-main) !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 20px;
+}
+
+body.dark-mode .react-calendar__navigation button {
+  color: var(--color-text-main) !important;
+  background: transparent !important;
+  /* Fix white box on nav buttons */
+}
+
+body.dark-mode .react-calendar__navigation button:disabled {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  opacity: 0.5;
+}
+
+body.dark-mode .react-calendar__month-view__weekdays {
+  color: var(--color-text-muted) !important;
+}
+
+body.dark-mode .react-calendar__tile {
+  color: #e2e8f0 !important;
+  background: transparent !important;
+  /* Fix white circles on future dates */
+}
+
+body.dark-mode .react-calendar__tile:enabled:hover,
+body.dark-mode .react-calendar__tile:enabled:focus {
+  background-color: #334155 !important;
+  color: #FFD700 !important;
+  border-radius: 12px;
+  /* Ensure hover has radius */
+}
+
+body.dark-mode .react-calendar__tile:disabled {
+  color: var(--color-text-muted) !important;
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+  background: transparent !important;
+}
+
+body.dark-mode .react-calendar__tile--now {
+  background: rgba(184, 134, 11, 0.2) !important;
+  /* Gold Tint */
+  color: #FFD700 !important;
+  border-color: #B8860B !important;
+}
+
+body.dark-mode .react-calendar__tile--active {
+  background: #8D6E63 !important;
+  /* Brown Active */
+  color: white !important;
+  box-shadow: 0 4px 10px rgba(141, 110, 99, 0.4);
+}
+
+body.dark-mode .react-calendar__tile--active:enabled:hover,
+body.dark-mode .react-calendar__tile--active:enabled:focus {
+  background: #6D4C41 !important;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  /* Removes blue highlight on mobile tap */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-bg-body);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Common Utilities */
+html,
+body,
+#root {
+  height: 100%;
+  /* margin: 0; -- Removed as it's in global reset */
+  overflow: hidden;
+  /* Prevent body scroll */
+}
+
+/* Remove focus outlines on charts for touch devices - Aggressive Reset */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-layer,
+.recharts-tooltip-wrapper,
+svg,
+path,
+rect,
+g {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
+
+/* Hide scrollbar for chart but keep functionality */
+.chart-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.chart-scroll-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 20px;
+  height: 100vh;
+  /* Fallback */
+  height: 100dvh;
+  /* Mobile viewport fix */
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  border: 1px solid var(--color-border);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.input-field {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Text Utilities */
+.text-success {
+  color: var(--color-success);
+}
+
+.text-danger {
+  color: var(--color-danger);
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* --- Jewel Khata Custom Calendar Styles (Global Override) --- */
+.react-calendar {
+  width: 350px !important;
+  max-width: 100%;
+  background: #fff;
+  border: none !important;
+  font-family: 'Outfit', sans-serif !important;
+  line-height: 1.125em;
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1) !important;
+}
+
+.react-calendar__navigation {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.react-calendar__navigation button {
+  min-width: 44px;
+  background: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif !important;
+  color: #5D4037 !important;
+  /* Dark Brown */
+}
+
+.react-calendar__navigation button:disabled {
+  background-color: #f0f0f0;
+}
+
+.react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.75em;
+  color: #8D6E63 !important;
+  /* Light Brown */
+  margin-bottom: 10px;
+  text-decoration: none !important;
+  /* Remove any underline artifacts */
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none !important;
+}
+
+.react-calendar__month-view__days__day--weekend {
+  color: #d32f2f !important;
+}
+
+.react-calendar__tile {
+  position: relative !important;
+  /* Fix for absolute dot positioning */
+  padding: 12px 6px;
+  background: none;
+  text-align: center;
+  line-height: 16px;
+  font-size: 0.9rem;
+  color: #3e2723;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background-color: #f7f1e3 !important;
+  color: #B8860B !important;
+}
+
+.react-calendar__tile--now {
+  background: #fff8e1 !important;
+  color: #B8860B !important;
+  font-weight: bold;
+  border: 1px solid #B8860B !important;
+}
+
+.react-calendar__tile--active {
+  background: #8D6E63 !important;
+  /* Brown Active */
+  color: white !important;
+  box-shadow: 0 4px 10px rgba(141, 110, 99, 0.4);
+}
+
+.react-calendar__tile--active:enabled:hover,
+.react-calendar__tile--active:enabled:focus {
+  background: #6D4C41 !important;
+}
+
+/* Responsive Text Utilities */
+.responsive-title {
+  font-size: 1.25rem;
+}
+
+.responsive-subtitle {
+  font-size: 0.85rem;
+}
+
+.hide-on-mobile {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .responsive-title {
+    font-size: 1rem !important;
+    /* Smaller on mobile */
+  }
+
+  .responsive-subtitle {
+    font-size: 0.7rem !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  animation: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- Modern Button Animations --- */
+.btn-anim {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, box-shadow 0.2s;
+  will-change: transform, box-shadow;
+}
+
+.btn-anim:hover {
+  transform: scale(1.05) translateY(-2px) !important;
+  filter: brightness(1.1);
+}
+
+.btn-anim:active {
+  transform: scale(0.95) !important;
+}
+
+/* Shadow Variants */
+.btn-shadow-primary:hover {
+  box-shadow: 0 12px 24px -8px rgba(184, 134, 11, 0.5) !important;
+}
+
+.btn-shadow-danger:hover {
+  box-shadow: 0 12px 24px -8px rgba(220, 38, 38, 0.5) !important;
+}
+
+.btn-shadow-success:hover {
+  box-shadow: 0 12px 24px -8px rgba(46, 125, 50, 0.5) !important;
+}
+
+.btn-shadow-neutral:hover {
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Secondary Button Style */
+.btn-secondary {
+  background: var(--color-bg-input);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border) !important;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-secondary:hover {
+  background: var(--color-border);
+  color: var(--color-text-main);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* --- Custom Modern Tooltip --- */
+.custom-tooltip-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  /* Remove question mark cursor */
+}
+
+.custom-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  width: max-content;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-main);
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px 12px;
+  position: absolute;
+  z-index: 10;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.custom-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--color-border) transparent transparent transparent;
+}
+
+.custom-tooltip-container:hover .custom-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Dark Mode Tooltip Specifics */
+body.dark-mode .custom-tooltip {
+  background-color: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .custom-tooltip::after {
+  border-color: rgba(255, 255, 255, 0.1) transparent transparent transparent;
+}
+
+/* --- Static Error Tooltip (Validation) --- */
+.modern-tooltip {
+  position: absolute;
+  z-index: 20;
+  background-color: var(--color-danger);
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 110%;
+  /* Ensure it sits above input */
+  animation: modalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+.modern-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--color-danger) transparent transparent transparent;
+}
+
+/* --- Left Positioned Tooltip (Avoids Vertical Clipping) --- */
+.tooltip-left .custom-tooltip {
+  bottom: auto;
+  left: auto;
+  right: 125%;
+  top: 50%;
+  transform: translateY(-50%) scale(0.95);
+}
+
+.tooltip-left:hover .custom-tooltip {
+  transform: translateY(-50%) scale(1);
+}
+
+.tooltip-left .custom-tooltip::after {
+  top: 50%;
+  left: 100%;
+  bottom: auto;
+  margin-left: 0;
+  margin-top: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--color-border);
+}
+
+body.dark-mode .tooltip-left .custom-tooltip::after {
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.1);
+}
+
+/* --- Smart Tooltip (Portal) --- */
+.smart-tooltip-content {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-main);
+  text-align: center;
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  animation: modalScaleIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+}
+
+/* Arrows */
+.smart-tooltip-content::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+}
+
+/* Wrapper-based Placement for Arrow */
+.smart-tooltip-wrapper.placement-top .smart-tooltip-content::after {
+  top: 100%;
+  border-color: var(--color-border) transparent transparent transparent;
+}
+
+.smart-tooltip-wrapper.placement-bottom .smart-tooltip-content::after {
+  bottom: 100%;
+  border-color: transparent transparent var(--color-border) transparent;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode .smart-tooltip-content {
+  background-color: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .smart-tooltip-wrapper.placement-top .smart-tooltip-content::after {
+  border-color: rgba(255, 255, 255, 0.1) transparent transparent transparent;
+}
+
+body.dark-mode .smart-tooltip-wrapper.placement-bottom .smart-tooltip-content::after {
+  border-color: transparent transparent rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* --- Global Glassy Modal Class --- */
+.modal-glass {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  /* More transparent */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.9) !important;
+  /* Highlight top edge */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 15px rgba(255, 255, 255, 0.3) !important;
+}
+
+body.dark-mode .modal-glass {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+  /* More transparent */
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* --- Mobile Responsiveness (Unified) --- */
+@media (max-width: 768px) {
+
+  /* 1. Global Layout Fixes */
+  .layout-header {
+    padding: 0 0 4px 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .layout-footer {
+    padding: 4px 0 !important;
+    margin-top: 0 !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* 2. Disable Sticky Tooltips */
+  .smart-tooltip-wrapper {
+    display: none !important;
+  }
+
+  /* 3. Fix Modal Occlusion (Top Align) */
+  .modal-overlay {
+    align-items: flex-start !important;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    overflow-y: auto !important;
+    height: 100% !important;
+  }
+
+  .modal-glass {
+    margin-top: 20px !important;
+    margin-bottom: 50px !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+
+  /* 4. REPORTS: Search Interaction (Collapse Date/Export) */
+  .reports-actions-bar.search-active .date-info .responsive-subtitle {
+    display: none !important;
+  }
+
+  .reports-actions-bar.search-active .date-info .responsive-title {
+    font-size: 0.7rem !important;
+    white-space: nowrap;
+  }
+
+  .reports-actions-bar.search-active .export-btn .btn-text {
+    display: none !important;
+  }
+
+  .reports-actions-bar.search-active .export-btn {
+    padding: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  /* 5. REPORTS: Compact Filters & Table */
+  .reports-filter-wrapper {
+    padding: 4px !important;
+    border-radius: 16px !important;
+    gap: 4px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    overflow-x: visible !important;
+  }
+
+  .reports-filter-btn {
+    padding: 8px 4px !important;
+    font-size: 0.75rem !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .reports-table {
+    font-size: 0.75rem !important;
+  }
+
+  .reports-table th,
+  .reports-table td {
+    padding: 6px 2px !important;
+  }
+
+  .reports-table .product-subtitle {
+    font-size: 0.65rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60px;
+  }
+
+  /* 6. DASHBOARD: Search Interaction logic */
+
+  /* DEFAULT: Visible Text (User Request) */
+  .dashboard-tab-label,
+  .dashboard-action-label {
+    display: inline-block !important;
+  }
+
+  .dashboard-cat-tab,
+  .dashboard-add-btn {
+    width: auto !important;
+    padding: 0 16px !important;
+    /* Standard padding */
+  }
+
+  .dashboard-cat-tab {
+    border-radius: 50px !important;
+    height: 34px !important;
+    /* Explicit Fixed Height */
+    display: flex !important;
+    align-items: center !important;
+    /* Vertical Center */
+    justify-content: center !important;
+    min-width: 75px !important;
+    /* Ensure good size */
+  }
+
+  .dashboard-add-btn {
+    justify-content: flex-start !important;
+    height: 44px !important;
+    /* New Item btn slightly taller */
+  }
+
+  /* SEARCH ACTIVE: Collapse to Icons */
+  .dashboard-controls-wrapper.search-active .dashboard-tab-label,
+  .dashboard-controls-wrapper.search-active .dashboard-action-label {
+    display: none !important;
+  }
+
+  /* SHOW COIN SYMBOL */
+  .dashboard-controls-wrapper.search-active .dashboard-tab-symbol {
+    display: block !important;
+    font-family: 'Playfair Display', serif !important;
+  }
+
+  .dashboard-controls-wrapper.search-active .dashboard-add-btn {
+    padding: 0 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    justify-content: center !important;
+  }
+
+  .dashboard-controls-wrapper.search-active .dashboard-cat-tab {
+    min-width: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    /* Circle */
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+    /* Coin Effect */
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  }
+
+  /* Expand Search Bar to fill space */
+  .dashboard-controls-wrapper.search-active .dashboard-search-bar {
+    width: auto !important;
+    flex: 1 !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+}
